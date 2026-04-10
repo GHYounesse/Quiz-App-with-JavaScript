@@ -38,9 +38,9 @@ const Quest = [{
 {
 	q: "121, 144, 169, 196… What is next?",
 	a: [{ text: "89", isCorrect: false },
-	{ text: "95", isCorrect: true },
 	{ text: "121", isCorrect: false },
-	{ text: "135", isCorrect: false }
+	{ text: "135", isCorrect: false },
+	{ text: "225", isCorrect: true },
 	]
 
 }
@@ -98,7 +98,9 @@ function nextQuest() {
 }
 
 function Vrai() {
-	const selectedAns = parseInt(document.querySelector('input[name="answer"]:checked').value);
+	const selected = document.querySelector('input[name="answer"]:checked');
+	if (!selected) return; 
+	const selectedAns = parseInt(selected.value);
 
 	if (Quest[currQuest].a[selectedAns].isCorrect) {
 		total++;
